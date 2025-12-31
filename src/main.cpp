@@ -20,7 +20,14 @@ int main(int argc, char* argv[]) {
     string line, task, dep;
     // File format: [Task] [Dependency]
     while (getline(file, line)) {
-        stringstream ss(line);
+        // Skip empty lines and comments starting with '#'
+        size_t i = 0;
+        while (i < line.size() && isspace((unsigned char)line[i])) i++;
+        if (i == line.size()) continue; // blank line
+        if (line[i] == '#') continue;   // comment line
+
+        string content = line.substr(i);
+        stringstream ss(content);
         ss >> task >> dep;
         if(!task.empty() && !dep.empty())
             g.addEdge(dep, task);
