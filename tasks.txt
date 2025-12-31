@@ -1,0 +1,5 @@
+# Sample tasks file: each line is "<task> <dependency>"
+# Meaning: dependency must be completed before task.
+build_core build_utils
+build_ui build_core
+package build_ui
